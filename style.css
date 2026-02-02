@@ -1,0 +1,105 @@
+:root{
+  --card-bg: #222;
+  --card-border: rgba(255,255,255,0.12);
+  --text: #f5f5f5;
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0f1220;
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.container{
+  width: min(720px, 92vw);
+  padding: 28px 18px;
+}
+
+h1{
+  margin: 0 0 18px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.btn{
+  border: 0;
+  background: #7c5cff;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px) scale(0.99); }
+
+.result{
+  margin-top: 18px;
+  min-height: 140px;
+}
+
+/* Pokémon kaart */
+.card{
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card-top{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.emoji{
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.name{
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+/* Bonus animatie: naam "pop" */
+.pop{
+  animation: pop 260ms ease-out;
+}
+@keyframes pop{
+  0% { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.meta{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  opacity: 0.95;
+}
+
+.pill{
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+/* Type kleuren (bonus) */
+.type-fire   { --card-bg: rgba(255, 70, 70, 0.18); }
+.type-water  { --card-bg: rgba(70, 150, 255, 0.18); }
+.type-grass  { --card-bg: rgba(70, 220, 140, 0.18); }
+.type-electric { --card-bg: rgba(255, 215, 70, 0.18); }
+.type-psychic { --card-bg: rgba(255, 120, 220, 0.18); }
+.type-normal { --card-bg: rgba(200, 200, 200, 0.12); }
